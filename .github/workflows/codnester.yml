@@ -1,0 +1,22 @@
+# Runs Codnester functional tests on every pull request into main.
+# The real steps live in the Codnester repo; this file only says "use them for project ecommerce".
+name: Codnester
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch: # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: read
+
+# A new push to the same PR cancels the older, still-running test run.
+concurrency:
+  group: codnester-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  codnester:
+    uses: Kunal-Swain/codnester/.github/workflows/codnester-run.yml@main
+    with:
+      project: ecommerce
